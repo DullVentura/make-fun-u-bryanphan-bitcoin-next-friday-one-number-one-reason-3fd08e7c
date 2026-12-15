@@ -26,13 +26,20 @@ LINE = (
 MAX_CHARS = 160
 
 
+def check_gate(line: str) -> str:
+    """Return the line unchanged, or refuse one the sealed gate would."""
+    if "\n" in line or "\r" in line:
+        raise SystemExit("entry line must be a single line")
+    if not 1 <= len(line) <= MAX_CHARS or not line.strip():
+        raise SystemExit(f"entry line is {len(line)} chars, outside the 1-{MAX_CHARS} gate")
+    return line
+
+
 def main() -> None:
-    if not 1 <= len(LINE) <= MAX_CHARS or not LINE.strip():
-        raise SystemExit(f"entry line is {len(LINE)} chars, outside the 1-{MAX_CHARS} gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(check_gate(LINE))
 
 
 if __name__ == "__main__":
